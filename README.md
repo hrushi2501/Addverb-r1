@@ -2,6 +2,8 @@
 
 A high-performance TCP/IP socket server demonstrating **multithreading-based parallel processing** and **horizontal scalability** for incoming socket messages using Node.js `worker_threads`, paired with an interactive real-time dashboard.
 
+[What should the socket wait for?](https://www.hrushi.tech/projects/tcp-worker-pool/) A closer look at which work belongs on the worker threads.
+
 ---
 
 ## Problem & Solution Overview
@@ -184,15 +186,15 @@ q4|UPPER|queued task 4
 
 | File | Responsibility |
 | --- | --- |
-| [`server/tcp.ts`](file:///Users/hrushi.2501/Desktop/Grind/Addverb/server/tcp.ts) | TCP socket server, client connection management, and safe shutdown draining |
-| [`server/pool.ts`](file:///Users/hrushi.2501/Desktop/Grind/Addverb/server/pool.ts) | Worker thread pool manager, task dispatching, bounded FIFO queue |
-| [`server/worker.ts`](file:///Users/hrushi.2501/Desktop/Grind/Addverb/server/worker.ts) | Thread execution logic (CPU prime calculation, delay, string transform) |
-| [`server/protocol.ts`](file:///Users/hrushi.2501/Desktop/Grind/Addverb/server/protocol.ts) | Stream byte framer (`LineFramer`), request parser, size bounds enforcement |
-| [`server/client.ts`](file:///Users/hrushi.2501/Desktop/Grind/Addverb/server/client.ts) | Pipelined TCP client for batch transmission over single connections |
-| [`server/scenarios.ts`](file:///Users/hrushi.2501/Desktop/Grind/Addverb/server/scenarios.ts) | Benchmarking suites (1 vs 4 workers, mixed speed, multi-client fairness) |
-| [`server/main.ts`](file:///Users/hrushi.2501/Desktop/Grind/Addverb/server/main.ts) | Server entrypoint, HTTP & WebSocket live bridge for frontend monitoring |
-| [`server/cli.ts`](file:///Users/hrushi.2501/Desktop/Grind/Addverb/server/cli.ts) | Standalone command-line TCP client |
-| [`web/App.tsx`](file:///Users/hrushi.2501/Desktop/Grind/Addverb/web/App.tsx) | Real-time React dashboard with live worker status cards and benchmark controls |
+| [`server/tcp.ts`](server/tcp.ts) | TCP socket server, client connection management, and safe shutdown draining |
+| [`server/pool.ts`](server/pool.ts) | Worker thread pool manager, task dispatching, bounded FIFO queue |
+| [`server/worker.ts`](server/worker.ts) | Thread execution logic (CPU prime calculation, delay, string transform) |
+| [`server/protocol.ts`](server/protocol.ts) | Stream byte framer (`LineFramer`), request parser, size bounds enforcement |
+| [`server/client.ts`](server/client.ts) | Pipelined TCP client for batch transmission over single connections |
+| [`server/scenarios.ts`](server/scenarios.ts) | Benchmarking suites (1 vs 4 workers, mixed speed, multi-client fairness) |
+| [`server/main.ts`](server/main.ts) | Server entrypoint, HTTP & WebSocket live bridge for frontend monitoring |
+| [`server/cli.ts`](server/cli.ts) | Standalone command-line TCP client |
+| [`web/App.tsx`](web/App.tsx) | Real-time React dashboard with live worker status cards and benchmark controls |
 
 ---
 
